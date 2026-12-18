@@ -1,8 +1,12 @@
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder
 
+from pathlib import Path
+
+DATASET = Path(__file__).resolve().parent.parent / "dataset"
+
 # Load dataset
-df = pd.read_csv("/home/kali/Network-Anomaly-Detection/dataset/network.csv")
+df = pd.read_csv(DATASET / "network.csv")
 
 # Remove rows with missing values
 df = df.dropna()
@@ -18,6 +22,6 @@ print("Processed Data:")
 print(data.head())
 
 # Save processed dataset
-data.to_csv("/home/kali/Network-Anomaly-Detection/dataset/processed_network.csv", index=False)
+data.to_csv(DATASET / "processed_network.csv", index=False)
 
 print("\nProcessed dataset saved successfully!")

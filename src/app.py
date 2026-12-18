@@ -1,21 +1,26 @@
 import tkinter as tk
 from tkinter import messagebox
 import subprocess
+import sys
 import pandas as pd
+from pathlib import Path
+
+DATASET = Path(__file__).resolve().parent.parent / "dataset"
+SRC = Path(__file__).resolve().parent
 
 def preprocess():
-    subprocess.run(["python3", "preprocess.py"])
+    subprocess.run([sys.executable, str(SRC / "preprocess.py")])
     messagebox.showinfo("Success", "Data Preprocessed Successfully!")
 
 def train():
-    subprocess.run(["python3", "train.py"])
+    subprocess.run([sys.executable, str(SRC / "train.py")])
     messagebox.showinfo("Success", "Model Trained Successfully!")
 
 def visualize():
-    subprocess.run(["python3", "visualize.py"])
+    subprocess.run([sys.executable, str(SRC / "visualize.py")])
 
 def show_result():
-    data = pd.read_csv("/home/kali/Network-Anomaly-Detection/dataset/anomaly_results.csv")
+    data = pd.read_csv(DATASET / "anomaly_results.csv")
 
     normal = (data["Anomaly"] == "Normal").sum()
     anomaly = (data["Anomaly"] == "Anomaly").sum()

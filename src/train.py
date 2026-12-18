@@ -1,8 +1,12 @@
 import pandas as pd
 from sklearn.ensemble import IsolationForest
 
+from pathlib import Path
+
+DATASET = Path(__file__).resolve().parent.parent / "dataset"
+
 # Load processed data
-data = pd.read_csv("/home/kali/Network-Anomaly-Detection/dataset/processed_network.csv")
+data = pd.read_csv(DATASET / "processed_network.csv")
 
 # Create Isolation Forest model
 model = IsolationForest(contamination=0.05, random_state=42)
@@ -27,6 +31,6 @@ print("\nSummary:")
 print(data["Anomaly"].value_counts())
 
 # Save results
-data.to_csv("/home/kali/Network-Anomaly-Detection/dataset/anomaly_results.csv", index=False)
+data.to_csv(DATASET / "anomaly_results.csv", index=False)
 
 print("\nResults saved to anomaly_results.csv")

@@ -1,8 +1,12 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
+from pathlib import Path
+
+DATASET = Path(__file__).resolve().parent.parent / "dataset"
+
 # Load results
-data = pd.read_csv("/home/kali/Network-Anomaly-Detection/dataset/anomaly_results.csv")
+data = pd.read_csv(DATASET / "anomaly_results.csv")
 
 # Count anomalies
 counts = data["Anomaly"].value_counts()
@@ -18,7 +22,7 @@ plt.xlabel("Traffic Type")
 plt.ylabel("Number of Packets")
 
 # Save graph
-plt.savefig("/home/kali/Network-Anomaly-Detection/dataset/anomaly_graph.png")
+plt.savefig(DATASET / "anomaly_graph.png")
 
 # Show graph
 plt.show()
